@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <link rel="icon" href="/image/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FONT CONVERTER // フォント変換</title>
+
+<meta name="description" content="モノトーン・クラシックPC風の特殊文字・フォント変換ツール。スモールキャップや太めゴシック、タイプライター風テキストをワンクリックでコピー。">
+<meta property="og:title" content="FONT CONVERTER // フォント変換">
+<meta property="og:description" content="スモールキャップ・タイプライター・ゴシックなど20種類以上のフォントを変換＆コピー。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Fonts (with solid local fallback fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       DESIGN TOKENS: SYSTEM 7 x VINTAGE ZINE
+       100% Self-Contained CSS (No External Frameworks)
+       ========================================= */
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f4f4f4;
+      --surface-soft: #fcfcfc;
+      --ink: #111111;
+      --ink-muted: #555555;
+      --ink-subtle: #777777;
+      --border-light: #bbbbbb;
+      --font-mono: "IBM Plex Mono", "Courier Prime", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-typewriter: "Special Elite", "Courier Prime", var(--font-mono);
+      --font-display: "Dela Gothic One", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
+      --shadow-hard: 4px 4px 0 var(--ink);
+      --shadow-sm: 2px 2px 0 var(--ink);
+    }
+
+    /* Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(#cccccc 0.85px, transparent 0.85px),
+        linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 20px 20px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography helpers */
+    a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { background: var(--ink); color: var(--surface); text-decoration: none; }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    textarea:focus, input:focus { outline: 2px solid var(--ink); outline-offset: -2px; }
+    .hidden { display: none !important; }
+
+    /* Container */
+    .app-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Retro Window Frame */
+    
+      .retro-window {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        background: var(--surface);
+        border: 1.5px solid var(--ink);
+        box-shadow: var(--shadow-hard);
+      }
+
+    /* Classic System 7 Striped Titlebar */
+    .window-titlebar {
+      height: 28px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--ink);
+      background-color: #ffffff;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        #111111 0px,
+        #111111 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: calc(100% - 16px) 13px;
+    }
+    .titlebar-label {
+      background: #ffffff;
+      border: 1px solid var(--ink);
+      padding: 1px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+    .titlebar-meta {
+      background: #ffffff;
+      border: 1px solid var(--ink);
+      padding: 1px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.3;
+    }
+    .titlebar-close {
+      background: #ffffff;
+      border: 1px solid var(--ink);
+      width: 20px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+    .titlebar-close:hover { background: var(--ink); color: #ffffff; }
+
+    /* Tactile Buttons */
+    .retro-btn {
+      background: #ffffff;
+      border: 1px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease, color 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      user-select: none;
+    }
+    .retro-btn:hover { background: #f0f0f0; }
+    .retro-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+    .retro-btn-solid {
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease, color 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      user-select: none;
+    }
+    .retro-btn-solid:hover { background: #2c2c2c; }
+    .retro-btn-solid:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+    .active-chip {
+      background: var(--ink) !important;
+      color: #ffffff !important;
+    }
+
+    /* Keycap Badge */
+    .kbd {
+      display: inline-block;
+      border: 1px solid var(--ink);
+      border-bottom-width: 2px;
+      background: #ffffff;
+      padding: 0 4px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Header */
+    .header-window { margin-bottom: 18px; }
+    .header-body {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-sns{
+      padding: auto;
+      margin: 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: left;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      box-shadow: 2px 2px 0 #888888;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      margin: 3px 0 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-header {
+      padding: 6px 10px;
+      font-size: 11px;
+    }
+    .badge-count {
+      border: 1px solid currentColor;
+      padding: 0 5px;
+      font-size: 10px;
+      line-height: 1.3;
+    }
+
+    /* Input Section */
+    .input-window { margin-bottom: 18px; }
+    .input-body { padding: 16px 18px; }
+    .source-textarea {
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      line-height: 1.45;
+      resize: vertical;
+      min-height: 68px;
+    }
+    .source-textarea:focus { background: #ffffff; }
+
+    .samples-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .row-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+      letter-spacing: 0.04em;
+    }
+    .preset-btn { padding: 4px 8px; font-size: 11px; }
+
+    /* MIXER.SYS */
+    .mixer-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mixer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .sys-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 2px 6px;
+      margin-right: 2px;
+    }
+    .mixer-btn { padding: 3px 7px; font-size: 11px; }
+    .link-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-decoration: underline;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .link-btn:hover { color: var(--ink); }
+
+    /* Collapsible Utility Dock */
+    summary { list-style: none; cursor: pointer; user-select: none; }
+    summary::-webkit-details-marker { display: none; }
+    .dock-grid {
+      width: auto;
+      display: flex;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 20px 0px 0px 0px;
+    }
+    @media (min-width: 820px) {
+      .dock-grid { grid-template-columns: 2fr 1fr; }
+    }
+    .panel-summary {
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    details:not([open]) .panel-summary { border-bottom: none; }
+    .summary-left { display: inline-flex; align-items: center; gap: 7px; }
+    .sq-dot { width: 8px; height: 8px; border: 1px solid var(--ink); background: #ffffff; display: inline-block; }
+    .sq-dot-fill { width: 8px; height: 8px; background: var(--ink); display: inline-block; }
+    .summary-hint { font-size: 10px; color: var(--ink-muted); font-weight: 500; }
+    .panel-body { padding: 12px 14px; }
+
+    /* SNS Mockup */
+    .preview-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .btn-group { display: flex; align-items: center; gap: 5px; }
+    .mini-btn { padding: 3px 7px; font-size: 10px; }
+    .sns-card {
+      border: 1px solid var(--ink);
+      background: var(--surface-soft);
+      padding: 12px;
+    }
+    .sns-flex { display: flex; align-items: flex-start; gap: 12px; }
+    .sns-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sns-name { font-size: 14px; font-weight: 700; word-break: break-all; }
+    .sns-handle { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+    .sns-bio { margin: 4px 0 0; font-size: 12px; color: #222222; white-space: pre-wrap; word-break: break-all; }
+    .sns-stats { display: flex; gap: 12px; margin-top: 8px; font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); }
+    .sns-stats strong { color: var(--ink); }
+    .ig-stats { display: flex; gap: 16px; text-align: center; font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); }
+    .ig-stats .num { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .panel-note { margin: 8px 0 0; font-family: var(--font-mono); font-size: 10px; color: var(--ink-subtle); }
+
+    /* Memo Pad */
+    .memo-area {
+      width: 100%;
+      border: 1px solid var(--ink);
+      background: var(--surface-soft);
+      padding: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      resize: vertical;
+      min-height: 92px;
+    }
+    .memo-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+
+    /* Tabs & Search Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      overflow-x: auto;
+      padding-top: 4px;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      border: 1px solid var(--ink);
+      border-bottom: none;
+      background: #eeeeee;
+      color: var(--ink-muted);
+      padding: 6px 11px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn:hover { background: #e2e2e2; color: var(--ink); }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      padding-bottom: 7px;
+    }
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+    }
+    .search-input {
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      width: 170px;
+    }
+    .result-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .result-count strong { color: var(--ink); }
+
+    /* Results Grid */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .results-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .font-card {
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .card-head {
+      padding: 6px 10px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .card-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .compat-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      padding: 0 4px;
+      line-height: 1.4;
+    }
+    .compat-badge.jp { background: var(--ink); color: #ffffff; }
+    .card-head-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-btn {
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      width: 24px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .icon-btn:hover { background: #eaeaea; }
+    .icon-btn.fav-active { background: var(--ink); color: #ffffff; }
+
+    .card-output {
+      padding: 16px 12px;
+      font-size: 19px;
+      line-height: 1.45;
+      word-break: break-all;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      background: #ffffff;
+      transition: background 0.1s ease;
+    }
+    .card-output:hover { background: #f8f8f8; }
+
+    .card-foot {
+      padding: 7px 10px;
+      border-top: 1px dashed var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+    }
+    .card-foot-left { display: flex; align-items: center; gap: 5px; }
+    .card-btn { padding: 3px 8px; font-size: 10px; }
+
+    /* Empty State */
+    .empty-state {
+      padding: 40px 16px;
+      text-align: center;
+      margin: 10px 0;
+    }
+    .empty-title {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .empty-desc { margin: 0; font-size: 12px; color: var(--ink-muted); }
+
+    /* History Log */
+    .history-window { margin-top: 22px; }
+    .history-list { display: flex; flex-direction: column; gap: 5px; font-family: var(--font-mono); font-size: 12px; }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid #d4d4d4;
+      background: #ffffff;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+    .history-item:hover { border-color: var(--ink); background: #f4f4f4; }
+    .history-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .history-meta { font-size: 10px; color: var(--ink-muted); white-space: nowrap; }
+    .history-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #cccccc;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Footer: Font Credits & Copyright */
+    .credits-footer { margin-top: 28px; }
+    .credits-body { padding: 16px 18px; }
+    .credits-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px 18px;
+      margin: 10px 0 14px;
+      padding: 0;
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    @media (min-width: 640px) {
+      .credits-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .credits-grid li {
+      border-left: 2px solid var(--ink);
+      padding-left: 8px;
+    }
+    .credits-meta {
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box { max-width: 380px; width: 100%; }
+    .modal-body { padding: 16px; font-size: 12px; line-height: 1.65; }
+    .modal-body p { margin: 0 0 8px; }
+    .modal-actions { text-align: right; margin-top: 12px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      box-shadow: 3px 3px 0 #777777;
+      padding: 7px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 80;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 520px) {
+      .hide-xs { display: none !important; }
+      .search-input { width: 140px; }
+      .card-output { font-size: 17px; }
+    }
+
+    /* モーダルを開くリンク・ボタン（フッター用など） */
+.retro-modal-trigger {
+  font-family: monospace;
+  font-size: 12px;
+  color: #111111;
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  padding: 4px 10px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #111111;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.retro-modal-trigger:hover {
+  background: #111111;
+  color: #ffffff;
+}
+.retro-modal-trigger:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #111111;
+}
+
+/* 背景オーバーレイ */
+.retro-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(17, 17, 17, 0.35);
+  background-image: radial-gradient(#111111 0.75px, transparent 0.75px);
+  background-size: 8px 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.retro-modal-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* モーダル本体ウィンドウ */
+.retro-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  box-shadow: 5px 5px 0 #111111;
+  color: #111111;
+  transform: translateY(6px);
+  transition: transform 0.12s ease;
+}
+.retro-modal-overlay.is-open .retro-modal {
+  transform: translateY(0);
+}
+
+/* タイトルバー（クラシックPC風ストライプ） */
+.retro-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1.5px solid #111111;
+  flex-direction: row-reverse;
+  background: repeating-linear-gradient(
+    to bottom,
+    #111111 0px,
+    #111111 1px,
+    #ffffff 1px,
+    #ffffff 3px
+  );
+}
+.retro-modal-title {
+  background: #ffffff;
+  padding: 1px 8px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border: 1px solid #111111;
+}
+.retro-modal-close {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  color: #111111;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.retro-modal-close:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* 本文エリア */
+.retro-modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.retro-modal-body h3 {
+  font-family: monospace;
+  font-size: 12px;
+  margin: 14px 0 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px dashed #111111;
+}
+.retro-modal-body h3:first-child {
+  margin-top: 0;
+}
+.retro-modal-body p {
+  margin: 0 0 8px;
+}
+
+/* フッター */
+.retro-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1.5px solid #111111;
+  background: #fafafa;
+}
+
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+  font-size: 12px;
+  color: #111111;
+}
+
+.footer-sep {
+  opacity: 0.5;
+}
+
+.sns-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sns-links a {
+  color: #111111;
+  text-decoration: none;
+  border-bottom: 1px solid #111111;
+  padding: 0 2px;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.sns-links a:hover {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+.bookmark-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+  background: #fafafa;
+  border: 1.5px solid #111111;
+  box-shadow: 2px 2px 0 #111111;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #111111;
+}
+
+.bookmark-notice-label {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  background: #111111;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bookmark-notice-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.bookmark-notice-close {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  color: #111111;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bookmark-notice-close:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+.bookmark-notice.is-hidden {
+  display: none;
+}
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- Top Header Window -->
+    <header class="retro-window header-window">
+      <div class="window-titlebar">
+        <span class="titlebar-label">FONT_CONVERTER.SYS</span>
+        <span class="titlebar-meta">
+          <span>VER 1.0</span>
+          <span>MONO</span>
+        </span>
+      </div>
+      <div class="header-body">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">Aa</div>
+          <div>
+            <h1 class="brand-title">FONT CONVERTER // フォント変換</h1>
+            <p class="brand-sub">Classic PC Monochrome Unicode Text Transformer — 20+ Styles </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="soundToggleBtn" type="button" class="retro-btn btn-header" aria-pressed="false" title="レトロ効果音 ON/OFF">
+            <span id="soundIcon">🔇</span>
+            <span id="soundLabel">SFX: OFF</span>
+          </button>
+          <button id="headerFavBtn" type="button" class="retro-btn btn-header">
+            <span>★</span>
+            <span>FAVORITES</span>
+            <span id="favCountBadge" class="badge-count">0</span>
+          </button>
+          <button type="button" id="shareUrlBtn" class="retro-btn btn-header">[ COPY SHARE URL ]</button>
+        </div>
+
+      </div>
+         
+    </header>
+
+    <div id="bookmarkNotice" class="bookmark-notice" role="status">
+  <span class="bookmark-notice-label">TIP:</span>
+  <span class="bookmark-notice-text">
+    いつでも戻ってこれるように <strong>ブックマーク</strong> をお忘れなく（Win: Ctrl+D / Mac: Cmd+D）。
+  </span>
+  <button type="button" id="bookmarkNoticeClose" class="bookmark-notice-close" aria-label="閉じる">×</button>
+</div>
+
+    <!-- Input + Samples + MIXER.SYS -->
+    <section class="retro-window input-window">
+      <div class="window-titlebar">
+        <span class="titlebar-label">INPUT.TXT</span>
+        <div class="titlebar-meta">
+          <span class="hide-xs"><kbd class="kbd">/</kbd> 入力 <kbd class="kbd">Esc</kbd> クリア</span>
+          <span id="charCount">LEN: 11</span>
+          <button id="clearBtn" type="button" class="link-btn" style="font-size:10px;padding:0;color:#111111;font-weight:700;">[クリア]</button>
+        </div>
+      </div>
+      <div class="input-body">
+        <textarea id="sourceInput" class="source-textarea" rows="2" placeholder="ここにテキストを入力してください... / Type here...">Hello World 2026</textarea>
+
+        <!-- Sample Text Selectable Chips -->
+        <div class="samples-row">
+          <span class="row-label">SAMPLES:</span>
+          <button type="button" class="preset-btn retro-btn" data-text="Hello World 2026">Hello World 2026</button>
+          <button type="button" class="preset-btn retro-btn" data-text="Monochrome Gothic">Monochrome Gothic</button>
+          <button type="button" class="preset-btn retro-btn" data-text="Typewriter 1998">Typewriter 2002</button>
+          <button type="button" class="preset-btn retro-btn" data-text="こんにちは世界2026">こんにちは世界2026</button>
+        </div>
+
+
+        <!-- MIXER.SYS: Spacing & Decoration Wrappers -->
+        <div class="mixer-box">
+          <div class="mixer-row">
+            <span class="sys-tag">MIXER.SYS</span>
+            <span class="row-label">字間:</span>
+            <button type="button" class="spacing-btn retro-btn mixer-btn active-chip" data-spacing="0">[normal]</button>
+            <button type="button" class="spacing-btn retro-btn mixer-btn" data-spacing="1">[wide]</button>
+          </div>
+          <div class="mixer-row">
+            <span class="row-label">装飾:</span>
+            <button type="button" class="deco-btn retro-btn mixer-btn active-chip" data-prefix="" data-suffix="">[none]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="— " data-suffix=" —">[— —]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="= " data-suffix=" =">[= =]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="~ " data-suffix=" ~">[~ ~]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="[ " data-suffix=" ]">[[ ]]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="【 " data-suffix=" 】">[【 】]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="꒰ " data-suffix=" ꒱">[꒰ ꒱]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="「 " data-suffix=" 」">[「 」]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="『 " data-suffix=" 』">[『 』]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="// " data-suffix=" //">[// //]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="/* " data-suffix=" */">[/* */]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="// " data-suffix="">[// ]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="✦ " data-suffix=" ✦">[✦ ✦]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="◆ " data-suffix=" ◆">[◆ ◆]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="◇ " data-suffix=" ◇">[◇ ◇]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="† " data-suffix=" †">[† †]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="♡ " data-suffix=" ♡">[♡ ♡]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="𖤐 " data-suffix=" 𖤐">[𖤐 𖤐]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="୨୧ " data-suffix=" ୨୧">[୨୧ ୨୧]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="⋆｡˚⋆ " data-suffix=" ⋆｡˚⋆">[⋆｡˚⋆ ⋆｡˚⋆]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="•·.·• " data-suffix=" •·.·•">[•·.·• •·.·•]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="▌ " data-suffix="　▌">[ ▌ ▌]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="█▓▒ " data-suffix=" ▒▓█">[█▓▒ ▒▓█]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="" data-suffix=" ˖ ࣪⊹">[ ˖ ࣪⊹]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="" data-suffix=" ⸌̟͂̋⸍̑⸜̑⸝͂">[ ⸌̟͂̋⸍̑⸜̑⸝͂]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="" data-suffix=" ໒꒱·̩">[ ໒꒱·̩]</button>
+            <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="[✓] " data-suffix="">[[✓] ]</button>
+            <button id="mixerResetBtn" type="button" class="link-btn">リセット</button>
+          </div>
+        </div>
+
+        <div class="samples-row">
+         <button type="button" id="randomBtn" class="retro-btn">[ RANDOM ]</button>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- Category Folder Tabs & Search -->
+    <div class="toolbar">
+      <nav id="categoryTabs" class="tabs" aria-label="フォントカテゴリ"></nav>
+    </div>
+
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="search" placeholder="スタイル検索...">
+      <span class="result-count"><strong id="resultCount">0</strong> STYLES</span>
+   </div>
+
+    <!-- Main Conversion Results -->
+    <main style="flex:1;">
+      <section id="resultsGrid" class="results-grid"></section>
+
+      <div id="emptyState" class="retro-window empty-state hidden">
+        <p class="empty-title">[ 0 ITEMS FOUND ]</p>
+        <p class="empty-desc">条件に一致するスタイルが見つかりませんでした。検索語またはタブを変更してください。</p>
+      </div>
+
+     <section class="dock-grid">
+      <details open="memoPanel" class="retro-window">
+        <summary class="panel-summary">
+          <span class="summary-left"><span class="sq-dot"></span> MEMO.TXT</span>
+          <span class="summary-hint">[ 開閉 ]</span>
+        </summary>
+        <div class="panel-body">
+          <textarea id="memoArea" class="memo-area" placeholder="カードの [+ MEMO] で自動入力され、複数行まとめてコピーできます..."></textarea>
+          <div class="memo-actions">
+            <button id="memoCopyBtn" type="button" class="retro-btn-solid mini-btn">COPY ALL</button>
+            <button id="savePngBtn" type="button" class="retro-btn mini-btn">SAVE AS PNG</button>    
+            <button id="memoClearBtn" type="button" class="retro-btn mini-btn">CLEAR</button>            
+        
+          </div>
+          
+              <span class="row-label">テンプレート:</span>
+          <div class="preset-bar">
+            <button type="button" class="retro-btn preset-btn" data-preset="x">X Profile</button>
+            <button type="button" class="retro-btn preset-btn" data-preset="ig">Instagram Bio</button>
+            <button type="button" class="retro-btn preset-btn" data-preset="simple">シンプル英字</button>
+          </div>
+
+        </div>
+
+
+      </details>
+          <!-- Utility Dock: PREVIEW.APP & MEMO.TXT -->
+
+      <details open="previewPanel" class="retro-window">
+        <summary class="panel-summary">
+          <span class="summary-left"><span class="sq-dot"></span> PREVIEW.APP — SNSプロフィール</span>
+          <span class="summary-hint">[ 開閉 ]</span>
+        </summary>
+        <div class="panel-body">
+          <div class="preview-controls">
+            <div class="btn-group">
+              <span class="row-label">反映先:</span>
+              <button type="button" id="targetNameBtn" class="retro-btn mini-btn">NAME</button>
+              <button type="button" id="targetBioBtn" class="retro-btn mini-btn active-chip">BIO</button>
+            </div>
+            <div class="btn-group">
+              <button type="button" id="snsIgBtn" class="retro-btn mini-btn active-chip">Instagram</button>
+              <button type="button" id="snsXBtn" class="retro-btn mini-btn">X (Twitter)</button>
+            </div>
+          </div>
+
+          <div id="mockX" class="sns-card hidden">
+            <div class="sns-flex">
+              <div class="sns-avatar">U_O</div>
+              <div style="min-width:0;flex:1;">
+                <div class="sns-name" id="previewXName">Hello World</div>
+                <div class="sns-handle">@unicorn_obake</div>
+                <p class="sns-bio" id="previewXBio">モノトーンと創作が好きなアカウント。</p>
+                <div class="sns-stats">
+                  <span><strong>124</strong> フォロー中</span>
+                  <span><strong>2,002</strong> フォロワー</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="mockIg" class="sns-card">
+            <div class="sns-flex" style="align-items:center;">
+              <div class="sns-avatar">U_O</div>
+              <div class="ig-stats">
+                <div><div class="num">42</div><div>投稿</div></div>
+                <div><div class="num">2,002</div><div>フォロワー</div></div>
+                <div><div class="num">124</div><div>フォロー中</div></div>
+              </div>
+            </div>
+            <div style="margin-top:10px;">
+              <div class="sns-name" id="previewIgName" style="font-size:12px;">Hello World</div>
+              <p class="sns-bio" id="previewIgBio">モノトーンと創作が好きなアカウント。</p>
+            </div>
+          </div>
+          <p class="panel-note">※各カードの「PREVIEW」ボタンで上のプレビューへ即反映できます。</p>
+        </div>
+      </details>
+
+
+    </section>
+
+      <!-- HISTORY.LOG -->
+      <details open="historyPanel" class="retro-window history-window">
+        <summary class="panel-summary">
+          <span class="summary-left"><span class="sq-dot-fill"></span> HISTORY.LOG — コピー履歴 (<span id="historyCount">0</span>/10)</span>
+          <span class="summary-hint">[ 開閉 ]</span>
+        </summary>
+        <div class="panel-body" style="background:var(--surface-soft);">
+          <div id="historyList" class="history-list">
+            <span style="color:var(--ink-subtle);font-size:11px;">&gt; まだコピー履歴がありません。</span>
+          </div>
+          <div class="history-footer">
+            <button id="historyClearBtn" type="button" class="retro-btn mini-btn">[CLEAR LOG]</button>
+          </div>
+        </div>
+      </details>
+
+    </main>
+
+    
+
+    <!-- Font Credits & Sources Footer -->
+    <footer class="retro-window credits-footer">
+      <div class="window-titlebar">
+        <span class="titlebar-label">FONT CREDITS &amp; SOURCES</span>
+        <span class="titlebar-meta">LICENSE / INFO</span>
+      </div>
+      <div class="credits-body">
+        <p style="margin:0;font-size:12px;">本サイトのUI表示に使用しているWebフォントの出典です（すべて Google Fonts 提供）。</p>
+        <ul class="credits-grid">
+          <li><strong>IBM Plex Mono</strong> — <a href="https://fonts.google.com/specimen/IBM+Plex+Mono" target="_blank" rel="noopener noreferrer">Google Fonts</a> (SIL OFL)</li>
+          <li><strong>Courier Prime</strong> — <a href="https://fonts.google.com/specimen/Courier+Prime" target="_blank" rel="noopener noreferrer">Google Fonts</a> (SIL OFL)</li>
+          <li><strong>Special Elite</strong> — <a href="https://fonts.google.com/specimen/Special+Elite" target="_blank" rel="noopener noreferrer">Google Fonts</a> (Apache 2.0)</li>
+          <li><strong>Dela Gothic One</strong> — <a href="https://fonts.google.com/specimen/Dela+Gothic+One" target="_blank" rel="noopener noreferrer">Google Fonts</a> (SIL OFL)</li>
+          <li><strong>Noto Sans JP</strong> — <a href="https://fonts.google.com/specimen/Noto+Sans+JP" target="_blank" rel="noopener noreferrer">Google Fonts</a> (SIL OFL)</li>
+        </ul>
+        <div class="credits-meta">
+          <span>※変換後の文字は画像ではなく Unicode 特殊文字を使用しています。OS・端末・SNSアプリによって表示が異なる場合があります。<br>
+            当サイトに関するお問い合わせ: unicorn.obake.official@gmail.com
+          </span>
+        </div>
+
+              <div class="footer-credit">
+                <span>© unicorn_obake</span>
+                <span class="footer-sep">/</span>
+                <nav class="sns-links" aria-label="SNSリンク">
+                  <a href="https://x.com/unicorn_obake" target="_blank" rel="noopener noreferrer">X</a>
+                  <a href="https://www.instagram.com/unicorn_obake/" target="_blank" rel="noopener noreferrer">IG</a>
+                  <a href="https://www.youtube.com/@unicorn_obake" target="_blank" rel="noopener noreferrer">YT</a>
+                </nav>
+              </div>
+
+      </div>
+
+      <!-- 開くためのボタン（フッターの好きな場所に配置） -->
+<button type="button" class="retro-modal-trigger" data-modal-open="readmeModal">
+  [ README.TXT / 利用案内 ]
+</button>
+
+<!-- モーダル本体 -->
+<div id="readmeModal" class="retro-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="readmeModalTitle" hidden>
+  <div class="retro-modal">
+    <div class="retro-modal-header">
+      <button type="button" class="retro-modal-close" data-modal-close aria-label="閉じる">×</button>
+      <span id="readmeModalTitle" class="retro-modal-title">README.TXT</span>
+      <span style="width: 20px;"></span>
+    </div>
+
+    <div class="retro-modal-body">
+      <h3>01. 免責事項</h3>
+      <p>本サイトで生成される特殊文字・装飾テキストは、
+        お使いの端末・OS・ブラウザ・アプリの仕様により正常に表示されない
+        （□や別記号に置換される）場合があります。
+        変換結果の利用・投稿によって生じたいかなる損害や不具合についても、
+        運営者は責任を負いかねます。</p>
+
+      <h3>02. ご利用について</h3>
+      <p>生成されたテキストは、SNSのプロフィールや投稿、配信タイトル、
+        制作物などに自由にご利用いただけます（個人・商用問わず可）。
+        変換結果へのクレジット表記は不要ですが、
+        サイト自体をご紹介いただける場合は © unicorn_obake の記載や
+        URL共有を歓迎します。</p>
+
+      <h3>03. 禁止事項</h3>
+      <p>公序良俗に反する表現、誹謗中傷、権利侵害、スパム行為を
+        目的とした利用はお控えください。
+        過度な自動アクセスやスクレイピング、コンテンツの無断再配布は
+        ご遠慮ください。</p>
+
+      <h3>04. プライバシー・保存データ</h3>
+      <p>お気に入り、コピー履歴、メモ帳の内容は
+        お使いのブラウザ内（localStorage）にのみ保存され、
+        運営者のサーバーへ送信されることはありません。</p>
+        
+      <h3>05. お問い合わせ</h3>
+      <p>当サイトにおける表示崩れや不具合、
+        機能追加のリクエストについては
+        サイト下部に記載のメールアドレスまたは
+        X(Twitter)までご連絡ください。
+      </p>
+    </div>
+
+    <div class="retro-modal-footer">
+      <span style="margin-right: auto; font-family: monospace; font-size: 11px;">© unicorn_obake</span>
+      <button type="button" class="retro-modal-trigger" data-modal-close>OK</button>
+    </div>
+  </div>
+</div>
+    </footer>
+  </div>
+
+  <!-- Unicode Info Modal -->
+  <div id="unicodeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unicodeModalTitle">
+    <div class="retro-window modal-box">
+      <div class="window-titlebar">
+        <span class="titlebar-label" id="unicodeModalTitle">INFO.TXT</span>
+        <button id="closeUnicodeModal" type="button" class="titlebar-close" aria-label="閉じる">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-family:var(--font-mono);font-weight:700;">Unicode特殊文字のご注意</p>
+        <p>変換後の文字は画像ではなくUnicode記号のため、端末やOS・SNSアプリによっては<strong>□</strong>に文字化けすることがあります。</p>
+        <p>また、スクリーンリーダーでの読み上げや、SNSの検索にヒットしにくくなる場合があります。重要な名前やハッシュタグでは通常文字との併用をおすすめします。</p>
+        <div class="modal-actions">
+          <button id="okUnicodeModal" type="button" class="retro-btn btn-header">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      // =========================================
+      // STORAGE KEYS & STATE
+      // =========================================
+      const FAV_KEY = 'type01_favorites_v1';
+      const HISTORY_KEY = 'type01_history_v1';
+      const MEMO_KEY = 'type01_memo_v1';
+
+      const state = {
+        text: 'Hello World',
+        category: 'all',
+        search: '',
+        spacing: 0,
+        prefix: '',
+        suffix: '',
+        soundOn: false,
+        previewTarget: 'name',
+        previewPlatform: 'x',
+        favorites: loadJSON(FAV_KEY, []),
+        history: loadJSON(HISTORY_KEY, []),
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function saveJSON(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      }
+
+      // =========================================
+      // WEB AUDIO API: RETRO TYPEWRITER SFX
+      // =========================================
+      let audioCtx = null;
+      function playSfx(type) {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (type === 'copy') {
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(660, now);
+            osc.frequency.setValueAtTime(880, now + 0.045);
+            gain.gain.setValueAtTime(0.035, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.13);
+          } else {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.035);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            osc.start(now);
+            osc.stop(now + 0.045);
+          }
+        } catch (e) {}
+      }
+
+      // ページ読み込み時にURLパラメータがあれば反映
+      window.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        const sharedText = params.get('text');
+        if (sharedText) {
+          const input = document.getElementById('textInput'); // ※入力欄のIDに合わせて変更
+          if (input) {
+            input.value = sharedText;
+            input.dispatchEvent(new Event('input')); // 変換を再実行
+          }
+        }
+      });
+
+      // 共有URLをコピー
+      document.getElementById('shareUrlBtn')?.addEventListener('click', async () => {
+        const text = document.getElementById('textInput')?.value || '';
+        const url = new URL(window.location.href);
+        if (text) url.searchParams.set('text', text);
+        else url.searchParams.delete('text');
+
+        await navigator.clipboard.writeText(url.toString());
+        alert('共有URLをコピーしました！');
+      });
+
+      // =========================================
+      // UNICODE CONVERSION MAPS & HELPERS
+      // =========================================
+      function mapRange(str, upStart, loStart, numStart) {
+        return [...str].map(ch => {
+          const code = ch.codePointAt(0);
+          if (upStart && code >= 65 && code <= 90) return String.fromCodePoint(upStart + (code - 65));
+          if (loStart && code >= 97 && code <= 122) return String.fromCodePoint(loStart + (code - 97));
+          if (numStart && code >= 48 && code <= 57) return String.fromCodePoint(numStart + (code - 48));
+          return ch;
+        }).join('');
+      }
+
+      function mapCustom(str, table, foldLower = false) {
+        return [...str].map(ch => {
+          if (table[ch] !== undefined) return table[ch];
+          if (foldLower) {
+            const lower = ch.toLowerCase();
+            if (table[lower] !== undefined) return table[lower];
+          }
+          return ch;
+        }).join('');
+      }
+
+      const smallCapsMap = {
+        a:'ᴀ', b:'ʙ', c:'ᴄ', d:'ᴅ', e:'ᴇ', f:'ꜰ', g:'ɢ', h:'ʜ', i:'ɪ', j:'ᴊ', k:'ᴋ', l:'ʟ', m:'ᴍ',
+        n:'ɴ', o:'ᴏ', p:'ᴘ', q:'ǫ', r:'ʀ', s:'ꜱ', t:'ᴛ', u:'ᴜ', v:'ᴠ', w:'ᴡ', x:'x', y:'ʏ', z:'ᴢ'
+      };
+      const toSmallCaps = s => mapCustom(s, smallCapsMap, true);
+
+      const circledMap = {
+        A:'Ⓐ',B:'Ⓑ',C:'Ⓒ',D:'Ⓓ',E:'Ⓔ',F:'Ⓕ',G:'Ⓖ',H:'Ⓗ',I:'Ⓘ',J:'Ⓙ',K:'Ⓚ',L:'Ⓛ',M:'Ⓜ',N:'Ⓝ',O:'Ⓞ',P:'Ⓟ',Q:'Ⓠ',R:'Ⓡ',S:'Ⓢ',T:'Ⓣ',U:'Ⓤ',V:'Ⓥ',W:'Ⓦ',X:'Ⓧ',Y:'Ⓨ',Z:'Ⓩ',
+        a:'ⓐ',b:'ⓑ',c:'ⓒ',d:'ⓓ',e:'ⓔ',f:'ⓕ',g:'ⓖ',h:'ⓗ',i:'ⓘ',j:'ⓙ',k:'ⓚ',l:'ⓛ',m:'ⓜ',n:'ⓝ',o:'ⓞ',p:'ⓟ',q:'ⓠ',r:'ⓡ',s:'ⓢ',t:'ⓣ',u:'ⓤ',v:'ⓥ',w:'ⓦ',x:'ⓧ',y:'ⓨ',z:'ⓩ',
+        0:'⓪',1:'①',2:'②',3:'③',4:'④',5:'⑤',6:'⑥',7:'⑦',8:'⑧',9:'⑨'
+      };
+      const negCircledMap = {
+        a:'🅐',b:'🅑',c:'🅒',d:'🅓',e:'🅔',f:'🅕',g:'🅖',h:'🅗',i:'🅘',j:'🅙',k:'🅚',l:'🅛',m:'🅜',n:'🅝',o:'🅞',p:'🅟',q:'🅠',r:'🅡',s:'🅢',t:'🅣',u:'🅤',v:'🅥',w:'🅦',x:'🅧',y:'🅨',z:'🅩',
+        0:'⓿',1:'❶',2:'❷',3:'❸',4:'❹',5:'❺',6:'❻',7:'❼',8:'❽',9:'❾'
+      };
+      const squaredMap = {
+        a:'🄰',b:'🄱',c:'🄲',d:'🄳',e:'🄴',f:'🄵',g:'🄶',h:'🄷',i:'🄸',j:'🄹',k:'🄺',l:'🄻',m:'🄼',n:'🄽',o:'🄾',p:'🄿',q:'🅀',r:'🅁',s:'🅂',t:'🅃',u:'🅄',v:'🅅',w:'🅆',x:'🅇',y:'🅈',z:'🅉'
+      };
+      const negSquaredMap = {
+        a:'🅰',b:'🅱',c:'🅲',d:'🅳',e:'🅴',f:'🅵',g:'🅶',h:'🅷',i:'🅸',j:'🅹',k:'🅺',l:'🅻',m:'🅼',n:'🅽',o:'🅾',p:'🅿',q:'🆀',r:'🆁',s:'🆂',t:'🆃',u:'🆄',v:'🆅',w:'🆆',x:'🆇',y:'🆈',z:'🆉'
+      };
+      const parenMap = {
+        a:'⒜',b:'⒝',c:'⒞',d:'⒟',e:'⒠',f:'⒡',g:'⒢',h:'⒣',i:'⒤',j:'⒥',k:'⒦',l:'⒧',m:'⒨',n:'⒩',o:'⒪',p:'⒫',q:'⒬',r:'⒭',s:'⒮',t:'⒯',u:'⒰',v:'⒱',w:'⒲',x:'⒳',y:'⒴',z:'⒵',
+        1:'⑴',2:'⑵',3:'⑶',4:'⑷',5:'⑸',6:'⑹',7:'⑺',8:'⑻',9:'⑼'
+      };
+      const frakturExceptions = { C:'ℭ', H:'ℌ', I:'ℑ', R:'ℜ', Z:'ℨ' };
+      const toFraktur = s => [...s].map(ch => {
+        if (frakturExceptions[ch]) return frakturExceptions[ch];
+        return mapRange(ch, 0x1D504, 0x1D51E, 0);
+      }).join('');
+      const doubleStruckExceptions = { C:'ℂ', H:'ℍ', N:'ℕ', P:'ℙ', Q:'ℚ', R:'ℝ', Z:'ℤ' };
+      const toDoubleStruck = s => [...s].map(ch => {
+        if (doubleStruckExceptions[ch]) return doubleStruckExceptions[ch];
+        return mapRange(ch, 0x1D538, 0x1D552, 0x1D7D8);
+      }).join('');
+      const scriptExceptions = { B:'ℬ', E:'ℰ', F:'ℱ', H:'ℋ', I:'ℐ', L:'ℒ', M:'ℳ', R:'ℛ', e:'ℯ', g:'ℊ', o:'ℴ' };
+      const toScript = s => [...s].map(ch => {
+        if (scriptExceptions[ch]) return scriptExceptions[ch];
+        return mapRange(ch, 0x1D49C, 0x1D4B6, 0);
+      }).join('');
+      const upsideDownMap = {
+        a:'ɐ',b:'q',c:'ɔ',d:'p',e:'ǝ',f:'ɟ',g:'ƃ',h:'ɥ',i:'ᴉ',j:'ɾ',k:'ʞ',l:'l',m:'ɯ',n:'u',o:'o',p:'d',q:'b',r:'ɹ',s:'s',t:'ʇ',u:'n',v:'ʌ',w:'ʍ',x:'x',y:'ʎ',z:'z',
+        A:'∀',B:'𐐒',C:'Ɔ',D:'p',E:'Ǝ',F:'Ⅎ',G:'פ',H:'H',I:'I',J:'ſ',K:'ʞ',L:'˥',M:'W',N:'N',O:'O',P:'Ԁ',Q:'Q',R:'ɹ',S:'S',T:'┴',U:'∩',V:'Λ',W:'M',X:'X',Y:'⅄',Z:'Z',
+        1:'Ɩ',2:'ᄅ',3:'Ɛ',4:'ㄣ',5:'ϛ',6:'9',7:'ㄥ',8:'8',9:'6',0:'0','.':'˙',',':"'",'?':'¿','!':'¡','(':')',')':'(','[':']',']':'[','{':'}','}':'{'
+      };
+      const superMap = {
+        a:'ᵃ',b:'ᵇ',c:'ᶜ',d:'ᵈ',e:'ᵉ',f:'ᶠ',g:'ᵍ',h:'ʰ',i:'ⁱ',j:'ʲ',k:'ᵏ',l:'ˡ',m:'ᵐ',n:'ⁿ',o:'ᵒ',p:'ᵖ',r:'ʳ',s:'ˢ',t:'ᵗ',u:'ᵘ',v:'ᵛ',w:'ʷ',x:'ˣ',y:'ʸ',z:'ᶻ',
+        A:'ᴬ',B:'ᴮ',D:'ᴰ',E:'ᴱ',G:'ᴳ',H:'ᴴ',I:'ᴵ',J:'ᴶ',K:'ᴷ',L:'ᴸ',M:'ᴹ',N:'ᴺ',O:'ᴼ',P:'ᴾ',R:'ᴿ',T:'ᵀ',U:'ᵁ',V:'ⱽ',W:'ᵂ',
+        0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'
+      };
+      const combine = (s, mark) => [...s].map(ch => ch === ' ' ? ' ' : ch + mark).join('');
+      const wide = (s, gap = ' ') => [...s].join(gap);
+
+      // =========================================
+      // CATEGORIES & 52 STYLES
+      // =========================================
+      const categories = [
+        { id: 'all', label: 'すべて' },
+        { id: 'fav', label: '★ お気に入り' },
+        { id: 'gothic', label: 'ゴシック' },
+        { id: 'typewriter', label: 'タイプライター' },
+        { id: 'classical', label: 'クラシカル' },
+        { id: 'fun', label: '特殊' },
+      ];
+
+      const styles = [
+        // --- Small Caps (5) ---
+        { id: 'sc_std', name: 'スモールキャップ', cat: 'gothic', jp: false, fn: s => toSmallCaps(s) },
+
+        // --- Bold Gothic (10) ---
+        { id: 'g_bold', name: '太めゴシック', cat: 'gothic', jp: false, fn: s => mapRange(s, 0x1D5D4, 0x1D5EE, 0x1D7EC) },
+        { id: 'g_bold_it', name: '太め斜体ゴシック', cat: 'gothic', jp: false, fn: s => mapRange(s, 0x1D63C, 0x1D656, 0x1D7EC) },
+        { id: 'g_sans', name: 'シンプルサンセリフ', cat: 'gothic', jp: false, fn: s => mapRange(s, 0x1D5A0, 0x1D5BA, 0x1D7E2) },
+        { id: 'g_double', name: '白抜きゴシック', cat: 'gothic', jp: false, fn: toDoubleStruck },
+        { id: 'g_sq', name: '白四角ブロック', cat: 'gothic', jp: false, fn: s => mapCustom(s, squaredMap, true) },
+        { id: 'g_nsq', name: '黒四角ブロック', cat: 'gothic', jp: false, fn: s => mapCustom(s, negSquaredMap, true) },
+
+        // --- Typewriter (9) ---
+        { id: 't_mono', name: 'タイプライター等幅', cat: 'typewriter', jp: false, fn: s => mapRange(s, 0x1D670, 0x1D68A, 0x1D7F6) },
+        { id: 't_file', name: 'アンダーバー', cat: 'typewriter', jp: false, fn: s => `${mapRange(s, 0x1D670, 0x1D68A, 0x1D7F6).replace(/\s+/g, '_')}` },
+
+        // --- Classical / Fraktur (9) ---
+        { id: 'g_serif_b', name: '太めセリフ', cat: 'gothic', jp: false, fn: s => mapRange(s, 0x1D400, 0x1D41A, 0x1D7CE) },
+        { id: 'c_frak', name: 'ブラックレター', cat: 'classical', jp: false, fn: toFraktur },
+        { id: 'c_bfrak', name: '太字ブラックレター', cat: 'classical', jp: false, fn: s => mapRange(s, 0x1D56C, 0x1D586, 0) },
+        { id: 'c_script', name: '筆記体', cat: 'classical', jp: false, fn: toScript },
+        { id: 'c_bscript', name: '太字筆記体', cat: 'classical', jp: false, fn: s => mapRange(s, 0x1D4D0, 0x1D4EA, 0) },
+        { id: 'c_circle', name: '白丸文字', cat: 'classical', jp: false, fn: s => mapCustom(s, circledMap, false) },
+        { id: 'c_ncircle', name: '黒丸文字 ', cat: 'classical', jp: false, fn: s => mapCustom(s, negCircledMap, true) },
+        { id: 'c_paren', name: '括弧付き文字', cat: 'classical', jp: false, fn: s => mapCustom(s, parenMap, true) },
+        
+        // --- Special / Fun (8) ---
+        { id: 'f_upside', name: '逆さま文字', cat: 'fun', jp: false, fn: s => [...s].reverse().map(c => upsideDownMap[c] || c).join('') },
+        { id: 'f_rev', name: '後ろ読み', cat: 'fun', jp: true, fn: s => [...s].reverse().join('') },
+        { id: 'f_strike', name: '下線', cat: 'fun', jp: true, fn: s => combine(s, '\u0336') },
+        { id: 'f_dline', name: '二重下線', cat: 'fun', jp: true, fn: s => combine(s, '\u0333') },
+        { id: 'f_slash', name: 'スラッシュ', cat: 'fun', jp: true, fn: s => combine(s, '\u0338') },
+        { id: 'f_super', name: '上付きミニ文字', cat: 'fun', jp: false, fn: s => mapCustom(s, superMap, false) },
+        { id: 'f_dots', name: 'ドット間スペース', cat: 'fun', jp: true, fn: s => [...s].join('·') },
+        { id: 'f_boxdot', name: 'スクエア区切り', cat: 'fun', jp: true, fn: s => [...s].join('▪') },
+      ];
+
+      // =========================================
+      // DOM ELEMENTS
+      // =========================================
+      const el = {
+        sourceInput: document.getElementById('sourceInput'),
+        charCount: document.getElementById('charCount'),
+        clearBtn: document.getElementById('clearBtn'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        soundIcon: document.getElementById('soundIcon'),
+        soundLabel: document.getElementById('soundLabel'),
+        headerFavBtn: document.getElementById('headerFavBtn'),
+        favCountBadge: document.getElementById('favCountBadge'),
+        categoryTabs: document.getElementById('categoryTabs'),
+        searchInput: document.getElementById('searchInput'),
+        resultCount: document.getElementById('resultCount'),
+        resultsGrid: document.getElementById('resultsGrid'),
+        emptyState: document.getElementById('emptyState'),
+        historyCount: document.getElementById('historyCount'),
+        historyList: document.getElementById('historyList'),
+        historyClearBtn: document.getElementById('historyClearBtn'),
+        memoArea: document.getElementById('memoArea'),
+        memoCopyBtn: document.getElementById('memoCopyBtn'),
+        memoClearBtn: document.getElementById('memoClearBtn'),
+        previewPanel: document.getElementById('previewPanel'),
+        targetNameBtn: document.getElementById('targetNameBtn'),
+        targetBioBtn: document.getElementById('targetBioBtn'),
+        snsXBtn: document.getElementById('snsXBtn'),
+        snsIgBtn: document.getElementById('snsIgBtn'),
+        mockX: document.getElementById('mockX'),
+        mockIg: document.getElementById('mockIg'),
+        previewXName: document.getElementById('previewXName'),
+        previewXBio: document.getElementById('previewXBio'),
+        previewIgName: document.getElementById('previewIgName'),
+        previewIgBio: document.getElementById('previewIgBio'),
+        unicodeModal: document.getElementById('unicodeModal'),
+        closeUnicodeModal: document.getElementById('closeUnicodeModal'),
+        okUnicodeModal: document.getElementById('okUnicodeModal'),
+        toast: document.getElementById('toast'),
+      };
+
+      // Init saved memo
+      el.memoArea.value = loadJSON(MEMO_KEY, '');
+
+      // =========================================
+      // TOAST & CLIPBOARD (iframe-safe)
+      // =========================================
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2100);
+      }
+
+      function copyText(text, label = '') {
+        if (!text) return;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+
+        playSfx('copy');
+        showToast(label ? `COPIED: ${label}` : 'COPIED TO CLIPBOARD');
+        addHistory(text, label || 'TEXT');
+      }
+
+      function addHistory(text, styleName) {
+        const clean = text.trim();
+        if (!clean) return;
+        state.history = [{ text: clean, styleName }, ...state.history.filter(i => i.text !== clean)].slice(0, 10);
+        saveJSON(HISTORY_KEY, state.history);
+        renderHistory();
+      }
+
+      const PRESETS = {
+          x: `✦ ʏᴏᴜʀ ɴᴀᴍᴇ ✦\n━━━━━━━━━━━━━━\n// design / illustration\n♡ フォロー・保存お気軽に`,
+          ig: `【 ᴀᴄᴄᴏᴜɴᴛ 】\n・ ᴍᴏɴᴏᴄʜʀᴏᴍᴇ & ᴄʟᴀꜱꜱɪᴄ\n・ ᴅᴍ ᴏᴘᴇɴ\n✦ ──────────── ✦`,
+          simple: `— ɴᴇᴡ ᴘᴏꜱᴛ —\nᴀʙᴄᴅᴇꜰɢ 1998`
+        };
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const memo = document.getElementById('memoArea'); // ※メモ欄のtextarea IDに合わせて変更
+            if (memo) {
+              memo.value = PRESETS[btn.dataset.preset] || '';
+              memo.dispatchEvent(new Event('input'));
+            }
+          });
+        });
+
+        document.getElementById('savePngBtn')?.addEventListener('click', () => {
+          // 1. MEMO欄のテキストを取得（IDは実際の要素に合わせて変更）
+          const memoEl = document.getElementById('memoArea');
+          const rawMemo = (memoEl ? memoEl.value : '').trim();
+          const memoText = rawMemo || document.getElementById('textInput')?.value.trim() || 'FONT CONVERTER';
+
+          const canvas = document.createElement('canvas');
+          canvas.width = 1200;
+          canvas.height = 630;
+          const ctx = canvas.getContext('2d');
+
+          // 白背景＆黒枠
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.strokeStyle = '#111111';
+          ctx.lineWidth = 10;
+          ctx.strokeRect(40, 40, canvas.width - 80, canvas.height - 80);
+
+          // タイトルバー
+          ctx.fillStyle = '#111111';
+          ctx.fillRect(40, 40, canvas.width - 80, 70);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 28px monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText('MEMO.TXT // FONT CONVERTER', 75, 85);
+
+          // 2. 改行ごとに分割して描画（中央揃え・行間調整）
+          const lines = memoText.split(/\r?\n/);
+          const fontSize = lines.length >= 6 ? 34 : lines.length >= 3 ? 44 : 58;
+          const lineHeight = Math.round(fontSize * 1.45);
+
+          ctx.fillStyle = '#111111';
+          ctx.font = `bold ${fontSize}px "Noto Sans JP", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          const bodyTop = 110;
+          const bodyHeight = canvas.height - bodyTop - 60;
+          const totalHeight = lines.length * lineHeight;
+          const startY = bodyTop + Math.max(lineHeight / 2, (bodyHeight - totalHeight) / 2 + lineHeight / 2);
+
+          lines.forEach((line, i) => {
+            const y = startY + i * lineHeight;
+            if (y < canvas.height - 40) {
+              ctx.fillText(line, canvas.width / 2, y, canvas.width - 160);
+            }
+          });
+
+          // フッター表記
+          ctx.font = '20px monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText('© unicorn_obake', canvas.width - 70, canvas.height - 28);
+
+          // ダウンロード実行
+          const link = document.createElement('a');
+          link.download = 'memo-unicorn-obake.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        });
+
+      // =========================================
+      // APPLY MIXER (spacing + prefix/suffix)
+      // =========================================
+      function transform(style, raw) {
+        const base = raw || 'Hello World';
+        let out = style.fn(base);
+        if (state.spacing === 1) out = [...out].join(' ');
+        if (state.spacing === 2) out = [...out].join('  ');
+        if (state.prefix || state.suffix) out = `${state.prefix}${out}${state.suffix}`;
+        return out;
+      }
+
+      document.getElementById('randomBtn')?.addEventListener('click', () => {
+          const btns = document.querySelectorAll('.deco-btn, .spacing-btn'); // ※ミキサーのボタン群
+          if (!btns.length) return;
+          const picked = btns[Math.floor(Math.random() * btns.length)];
+          picked.click();
+        });
+
+      // =========================================
+      // RENDER FUNCTIONS
+      // =========================================
+      function renderTabs() {
+        el.categoryTabs.innerHTML = '';
+        categories.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tab-btn' + (state.category === cat.id ? ' active' : '');
+          btn.textContent = cat.id === 'fav' ? `★ お気に入り (${state.favorites.length})` : cat.label;
+          btn.addEventListener('click', () => {
+            playSfx('click');
+            state.category = cat.id;
+            renderTabs();
+            renderResults();
+          });
+          el.categoryTabs.appendChild(btn);
+        });
+        el.favCountBadge.textContent = state.favorites.length;
+      }
+
+      function renderResults() {
+        const q = state.search.trim().toLowerCase();
+        let list = styles.filter(st => {
+          if (state.category === 'fav') return state.favorites.includes(st.id);
+          if (state.category !== 'all' && st.cat !== state.category) return false;
+          if (q && !st.name.toLowerCase().includes(q) && !st.cat.includes(q)) return false;
+          return true;
+        });
+
+        // Pin favorites to top in "all" tab
+        if (state.category === 'all') {
+          list = [...list].sort((a, b) => {
+            const af = state.favorites.includes(a.id) ? 0 : 1;
+            const bf = state.favorites.includes(b.id) ? 0 : 1;
+            return af - bf;
+          });
+        }
+
+        el.resultCount.textContent = list.length;
+        el.resultsGrid.innerHTML = '';
+
+        if (list.length === 0) {
+          el.emptyState.classList.remove('hidden');
+          return;
+        }
+        el.emptyState.classList.add('hidden');
+
+        const frag = document.createDocumentFragment();
+        list.forEach(st => {
+          const output = transform(st, state.text);
+          const isFav = state.favorites.includes(st.id);
+
+          const card = document.createElement('article');
+          card.className = 'font-card';
+
+          // Head
+          const head = document.createElement('div');
+          head.className = 'card-head';
+
+          const titleWrap = document.createElement('div');
+          titleWrap.className = 'card-title-wrap';
+          const nameEl = document.createElement('span');
+          nameEl.className = 'card-name';
+          nameEl.textContent = st.name;
+          const badge = document.createElement('span');
+          badge.className = 'compat-badge' + (st.jp ? ' jp' : '');
+          badge.textContent = st.jp ? 'JP OK' : 'EN';
+          titleWrap.append(nameEl, badge);
+
+          const headActions = document.createElement('div');
+          headActions.className = 'card-head-actions';
+
+          const infoBtn = document.createElement('button');
+          infoBtn.type = 'button';
+          infoBtn.className = 'icon-btn';
+          infoBtn.textContent = '?';
+          infoBtn.title = 'Unicode表示の注意点';
+          infoBtn.addEventListener('click', () => {
+            playSfx('click');
+            el.unicodeModal.classList.remove('hidden');
+          });
+
+          const favBtn = document.createElement('button');
+          favBtn.type = 'button';
+          favBtn.className = 'icon-btn' + (isFav ? ' fav-active' : '');
+          favBtn.textContent = isFav ? '★' : '☆';
+          favBtn.title = isFav ? 'お気に入り解除' : 'お気に入り登録';
+          favBtn.addEventListener('click', () => {
+            playSfx('click');
+            if (state.favorites.includes(st.id)) {
+              state.favorites = state.favorites.filter(id => id !== st.id);
+            } else {
+              state.favorites.push(st.id);
+            }
+            saveJSON(FAV_KEY, state.favorites);
+            renderTabs();
+            renderResults();
+          });
+
+          headActions.append(infoBtn, favBtn);
+          head.append(titleWrap, headActions);
+
+          // Output preview (click to copy)
+          const outEl = document.createElement('div');
+          outEl.className = 'card-output';
+          outEl.textContent = output;
+          outEl.title = 'クリックでコピー';
+          outEl.addEventListener('click', () => copyText(output, st.name));
+
+          // Footer actions
+          const foot = document.createElement('div');
+          foot.className = 'card-foot';
+
+          const leftBtns = document.createElement('div');
+          leftBtns.className = 'card-foot-left';
+
+          const previewBtn = document.createElement('button');
+          previewBtn.type = 'button';
+          previewBtn.className = 'retro-btn card-btn';
+          previewBtn.textContent = 'PREVIEW';
+          previewBtn.addEventListener('click', () => {
+            playSfx('click');
+            applyPreview(output);
+            el.previewPanel.open = true;
+            el.previewPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            showToast(`PREVIEW (${state.previewTarget.toUpperCase()}) に反映しました`);
+          });
+
+          const memoBtn = document.createElement('button');
+          memoBtn.type = 'button';
+          memoBtn.className = 'retro-btn card-btn';
+          memoBtn.textContent = '+ MEMO';
+          memoBtn.addEventListener('click', () => {
+            playSfx('click');
+            const cur = el.memoArea.value;
+            el.memoArea.value = cur ? `${cur}\n${output}` : output;
+            saveJSON(MEMO_KEY, el.memoArea.value);
+            el.memoPanel.open = true;
+            showToast('MEMO.TXT に追加しました');
+          });
+
+          leftBtns.append(previewBtn, memoBtn);
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'retro-btn-solid card-btn';
+          copyBtn.textContent = 'COPY';
+          copyBtn.addEventListener('click', () => copyText(output, st.name));
+
+          foot.append(leftBtns, copyBtn);
+
+          card.append(head, outEl, foot);
+          frag.appendChild(card);
+        });
+        el.resultsGrid.appendChild(frag);
+      }
+
+      function renderHistory() {
+        el.historyCount.textContent = state.history.length;
+        el.historyList.innerHTML = '';
+        if (state.history.length === 0) {
+          el.historyList.innerHTML = '<span style="color:var(--ink-subtle);font-size:11px;">&gt; まだコピー履歴がありません。</span>';
+          return;
+        }
+        state.history.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'history-item';
+          row.title = 'クリックで再コピー';
+          const txt = document.createElement('span');
+          txt.className = 'history-text';
+          txt.textContent = `> ${item.text}`;
+          const meta = document.createElement('span');
+          meta.className = 'history-meta';
+          meta.textContent = item.styleName;
+          row.append(txt, meta);
+          row.addEventListener('click', () => copyText(item.text, item.styleName));
+          el.historyList.appendChild(row);
+        });
+      }
+
+      function applyPreview(text) {
+        if (state.previewTarget === 'name') {
+          el.previewXName.textContent = text;
+          el.previewIgName.textContent = text;
+        } else {
+          el.previewXBio.textContent = text;
+          el.previewIgBio.textContent = text;
+        }
+      }
+
+      // =========================================
+      // EVENT LISTENERS
+      // =========================================
+      el.sourceInput.addEventListener('input', () => {
+        state.text = el.sourceInput.value;
+        el.charCount.textContent = `LEN: ${[...state.text].length}`;
+        renderResults();
+      });
+
+      el.clearBtn.addEventListener('click', () => {
+        playSfx('click');
+        state.text = '';
+        el.sourceInput.value = '';
+        el.charCount.textContent = 'LEN: 0';
+        el.sourceInput.focus();
+        renderResults();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          const txt = btn.dataset.text;
+          state.text = txt;
+          el.sourceInput.value = txt;
+          el.charCount.textContent = `LEN: ${[...txt].length}`;
+          renderResults();
+        });
+      });
+
+      // MIXER.SYS
+      document.querySelectorAll('.spacing-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          document.querySelectorAll('.spacing-btn').forEach(b => b.classList.remove('active-chip'));
+          btn.classList.add('active-chip');
+          state.spacing = Number(btn.dataset.spacing);
+          renderResults();
+        });
+      });
+      document.querySelectorAll('.deco-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          document.querySelectorAll('.deco-btn').forEach(b => b.classList.remove('active-chip'));
+          btn.classList.add('active-chip');
+          state.prefix = btn.dataset.prefix;
+          state.suffix = btn.dataset.suffix;
+          renderResults();
+        });
+      });
+      document.getElementById('mixerResetBtn').addEventListener('click', () => {
+        playSfx('click');
+        state.spacing = 0;
+        state.prefix = '';
+        state.suffix = '';
+        document.querySelectorAll('.spacing-btn').forEach((b, i) => b.classList.toggle('active-chip', i === 0));
+        document.querySelectorAll('.deco-btn').forEach((b, i) => b.classList.toggle('active-chip', i === 0));
+        renderResults();
+        showToast('MIXER.SYS をリセットしました');
+      });
+
+      // Search
+      el.searchInput.addEventListener('input', () => {
+        state.search = el.searchInput.value;
+        renderResults();
+      });
+
+      // Header buttons
+      el.headerFavBtn.addEventListener('click', () => {
+        playSfx('click');
+        state.category = 'fav';
+        renderTabs();
+        renderResults();
+      });
+      el.soundToggleBtn.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        el.soundToggleBtn.setAttribute('aria-pressed', String(state.soundOn));
+        el.soundIcon.textContent = state.soundOn ? '🔊' : '🔇';
+        el.soundLabel.textContent = state.soundOn ? 'SFX: ON' : 'SFX: OFF';
+        if (state.soundOn) playSfx('copy');
+      });
+
+      // PREVIEW.APP controls
+      el.targetNameBtn.addEventListener('click', () => {
+        playSfx('click');
+        state.previewTarget = 'name';
+        el.targetNameBtn.classList.add('active-chip');
+        el.targetBioBtn.classList.remove('active-chip');
+      });
+      el.targetBioBtn.addEventListener('click', () => {
+        playSfx('click');
+        state.previewTarget = 'bio';
+        el.targetBioBtn.classList.add('active-chip');
+        el.targetNameBtn.classList.remove('active-chip');
+      });
+      el.snsXBtn.addEventListener('click', () => {
+        playSfx('click');
+        el.mockX.classList.remove('hidden');
+        el.mockIg.classList.add('hidden');
+        el.snsXBtn.classList.add('active-chip');
+        el.snsIgBtn.classList.remove('active-chip');
+      });
+      el.snsIgBtn.addEventListener('click', () => {
+        playSfx('click');
+        el.mockIg.classList.remove('hidden');
+        el.mockX.classList.add('hidden');
+        el.snsIgBtn.classList.add('active-chip');
+        el.snsXBtn.classList.remove('active-chip');
+      });
+
+      // MEMO.TXT controls
+      el.memoArea.addEventListener('input', () => saveJSON(MEMO_KEY, el.memoArea.value));
+      el.memoCopyBtn.addEventListener('click', () => {
+        if (!el.memoArea.value.trim()) { showToast('メモが空です'); return; }
+        copyText(el.memoArea.value, 'MEMO.TXT');
+      });
+      el.memoClearBtn.addEventListener('click', () => {
+        playSfx('click');
+        el.memoArea.value = '';
+        saveJSON(MEMO_KEY, '');
+        showToast('MEMO.TXT をクリアしました');
+      });
+
+      // HISTORY.LOG clear
+      el.historyClearBtn.addEventListener('click', () => {
+        playSfx('click');
+        state.history = [];
+        saveJSON(HISTORY_KEY, []);
+        renderHistory();
+        showToast('履歴を消去しました');
+      });
+
+      // Modal close
+      const closeModal = () => { playSfx('click'); el.unicodeModal.classList.add('hidden'); };
+      el.closeUnicodeModal.addEventListener('click', closeModal);
+      el.okUnicodeModal.addEventListener('click', closeModal);
+      el.unicodeModal.addEventListener('click', e => { if (e.target === el.unicodeModal) closeModal(); });
+
+      // Keyboard shortcuts: / or Ctrl+K to focus input, Esc to close modal or clear
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          el.sourceInput.focus();
+          el.sourceInput.select();
+        } else if (e.key === '/' && document.activeElement.tagName !== 'TEXTAREA' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          el.sourceInput.focus();
+        } else if (e.key === 'Escape') {
+          if (!el.unicodeModal.classList.contains('hidden')) {
+            closeModal();
+          } else if (document.activeElement === el.sourceInput) {
+            state.text = '';
+            el.sourceInput.value = '';
+            el.charCount.textContent = 'LEN: 0';
+            renderResults();
+          }
+        }
+      });
+
+      // Initial render
+      renderTabs();
+      renderResults();
+      renderHistory();
+    })();
+
+    function openRetroModal(id) {
+  const overlay = document.getElementById(id);
+  if (!overlay) return;
+  overlay.hidden = false;
+  requestAnimationFrame(() => overlay.classList.add('is-open'));
+  document.body.style.overflow = 'hidden';
+}
+
+function closeRetroModal(overlay) {
+  if (!overlay) return;
+  overlay.classList.remove('is-open');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    if (!overlay.classList.contains('is-open')) overlay.hidden = true;
+  }, 120);
+}
+
+// 開くボタン
+document.querySelectorAll('[data-modal-open]').forEach((btn) => {
+  btn.addEventListener('click', () => openRetroModal(btn.dataset.modalOpen));
+});
+
+// 閉じるボタン & 背景クリック
+document.querySelectorAll('.retro-modal-overlay').forEach((overlay) => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay || e.target.closest('[data-modal-close]')) {
+      closeRetroModal(overlay);
+    }
+  });
+});
+
+// Escキーで閉じる
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const active = document.querySelector('.retro-modal-overlay.is-open');
+    if (active) closeRetroModal(active);
+  }
+});
+
+(() => {
+  const notice = document.getElementById('bookmarkNotice');
+  const closeBtn = document.getElementById('bookmarkNoticeClose');
+  const KEY = 'unicorn_obake_bookmark_notice_closed';
+
+  if (!notice) return;
+  if (localStorage.getItem(KEY) === '1') {
+    notice.classList.add('is-hidden');
+  }
+
+  closeBtn?.addEventListener('click', () => {
+    notice.classList.add('is-hidden');
+    localStorage.setItem(KEY, '1');
+  });
+})();
+  </script>
+</body>
+</html>
