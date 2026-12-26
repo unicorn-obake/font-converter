@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <link rel="icon" href="./image/favicon.svg">
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M6 47L17.5 17h7L36 47h-7.2l-2-5.5H15.2l-2 5.5zM17.3 35.5h7.4L21 25z'/%3E%3Ccircle cx='49' cy='38' r='6' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Cpath fill='%23fff' d='M52 29h6v18h-6z'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FONT CONVERTER // フォント変換</title>
 
@@ -10,7 +10,15 @@
 <meta property="og:title" content="FONT CONVERTER // フォント変換">
 <meta property="og:description" content="スモールキャップ・タイプライター・ゴシックなど20種類以上のフォントを変換＆コピー。">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#111111">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<!-- 公開URLが決まったら書き換えて有効化してください
+<link rel="canonical" href="https://example.com/">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/ogp.png">
+（og:image を有効にしたら twitter:card を summary_large_image に）
+-->
 
   <!-- Google Fonts (with solid local fallback fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -920,9 +928,19 @@
 .bookmark-notice.is-hidden {
   display: none;
 }
+
+button.card-output{width:100%;border:0;text-align:left;font-family:var(--font-sans)}
+button.history-item{width:100%;text-align:left;font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.retro-modal-overlay[hidden]{display:none}
+.preset-bar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.preset-bar .retro-btn{padding:3px 8px;font-size:11px}
+.stack{display:flex;flex-direction:column;gap:16px;margin-top:22px}
+.stack .history-window{margin-top:0}
   </style>
 </head>
 <body>
+  <noscript><p style="padding:12px;text-align:center">このツールを使うには JavaScript を有効にしてください。</p></noscript>
   <div class="app-wrap">
     <!-- Top Header Window -->
     <header class="retro-window header-window">
@@ -946,11 +964,6 @@
             <span id="soundIcon">🔇</span>
             <span id="soundLabel">SFX: OFF</span>
           </button>
-          <button id="headerFavBtn" type="button" class="retro-btn btn-header">
-            <span>★</span>
-            <span>FAVORITES</span>
-            <span id="favCountBadge" class="badge-count">0</span>
-          </button>
           <button type="button" id="shareUrlBtn" class="retro-btn btn-header">[ COPY SHARE URL ]</button>
         </div>
 
@@ -972,19 +985,19 @@
         <span class="titlebar-label">INPUT.TXT</span>
         <div class="titlebar-meta">
           <span class="hide-xs"><kbd class="kbd">/</kbd> 入力 <kbd class="kbd">Esc</kbd> クリア</span>
-          <span id="charCount">LEN: 11</span>
+          <span id="charCount">LEN: 0</span>
           <button id="clearBtn" type="button" class="link-btn" style="font-size:10px;padding:0;color:#111111;font-weight:700;">[クリア]</button>
         </div>
       </div>
       <div class="input-body">
-        <textarea id="sourceInput" class="source-textarea" rows="2" placeholder="ここにテキストを入力してください... / Type here..."></textarea>
+        <textarea id="sourceInput" aria-label="変換するテキスト" class="source-textarea" rows="2" placeholder="ここにテキストを入力してください... / Type here..."></textarea>
 
         <!-- Sample Text Selectable Chips -->
         <div class="samples-row">
           <span class="row-label">SAMPLES:</span>
           <button type="button" class="preset-btn retro-btn" data-text="Hello World 2026">Hello World 2026</button>
           <button type="button" class="preset-btn retro-btn" data-text="Monochrome Gothic">Monochrome Gothic</button>
-          <button type="button" class="preset-btn retro-btn" data-text="Typewriter 1998">Typewriter 2002</button>
+          <button type="button" class="preset-btn retro-btn" data-text="Typewriter 1998">Typewriter 1998</button>
           <button type="button" class="preset-btn retro-btn" data-text="こんにちは世界2026">こんにちは世界2026</button>
         </div>
 
@@ -1026,12 +1039,9 @@
             <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="" data-suffix=" ⸌̟͂̋⸍̑⸜̑⸝͂">[ ⸌̟͂̋⸍̑⸜̑⸝͂]</button>
             <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="" data-suffix=" ໒꒱·̩">[ ໒꒱·̩]</button>
             <button type="button" class="deco-btn retro-btn mixer-btn" data-prefix="[✓] " data-suffix="">[[✓] ]</button>
+            <button type="button" id="randomBtn" class="retro-btn mixer-btn">[ RANDOM ]</button>
             <button id="mixerResetBtn" type="button" class="link-btn">リセット</button>
           </div>
-        </div>
-
-        <div class="samples-row">
-         <button type="button" id="randomBtn" class="retro-btn">[ RANDOM ]</button>
         </div>
 
       </div>
@@ -1042,12 +1052,12 @@
     <!-- Category Folder Tabs & Search -->
     <div class="toolbar">
       <nav id="categoryTabs" class="tabs" aria-label="フォントカテゴリ"></nav>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="スタイル検索..." aria-label="スタイル検索">
+        <span class="result-count"><strong id="resultCount">0</strong> STYLES</span>
+        <button type="button" class="retro-btn mini-btn" data-modal-open="readmeModal">? 表示の注意</button>
+      </div>
     </div>
-
-    <div class="search-wrap">
-      <input id="searchInput" class="search-input" type="search" placeholder="スタイル検索...">
-      <span class="result-count"><strong id="resultCount">0</strong> STYLES</span>
-   </div>
 
     <!-- Main Conversion Results -->
     <main style="flex:1;">
@@ -1058,35 +1068,8 @@
         <p class="empty-desc">条件に一致するスタイルが見つかりませんでした。検索語またはタブを変更してください。</p>
       </div>
 
-     <section class="dock-grid">
-      <details open="memoPanel" class="retro-window">
-        <summary class="panel-summary">
-          <span class="summary-left"><span class="sq-dot"></span> MEMO.TXT</span>
-          <span class="summary-hint">[ 開閉 ]</span>
-        </summary>
-        <div class="panel-body">
-          <textarea id="memoArea" class="memo-area" placeholder="カードの [+ MEMO] で自動入力され、複数行まとめてコピーできます..."></textarea>
-          <div class="memo-actions">
-            <button id="memoCopyBtn" type="button" class="retro-btn-solid mini-btn">COPY ALL</button>
-            <button id="savePngBtn" type="button" class="retro-btn mini-btn">SAVE AS PNG</button>    
-            <button id="memoClearBtn" type="button" class="retro-btn mini-btn">CLEAR</button>            
-        
-          </div>
-          
-              <span class="row-label">テンプレート:</span>
-          <div class="preset-bar">
-            <button type="button" class="retro-btn preset-btn" data-preset="x">X Profile</button>
-            <button type="button" class="retro-btn preset-btn" data-preset="ig">Instagram Bio</button>
-            <button type="button" class="retro-btn preset-btn" data-preset="simple">シンプル英字</button>
-          </div>
-
-        </div>
-</section>
-
-      </details>
-          <!-- Utility Dock: PREVIEW.APP & MEMO.TXT -->
-     <section class="dock-grid">
-      <details open="previewPanel" class="retro-window">
+      <div class="stack">
+      <details id="previewPanel" open class="retro-window">
         <summary class="panel-summary">
           <span class="summary-left"><span class="sq-dot"></span> PREVIEW.APP — SNSプロフィール</span>
           <span class="summary-hint">[ 開閉 ]</span>
@@ -1094,13 +1077,13 @@
         <div class="panel-body">
           <div class="preview-controls">
             <div class="btn-group">
+              <button type="button" id="snsIgBtn" class="retro-btn mini-btn active-chip">Instagram</button>
+              <button type="button" id="snsXBtn" class="retro-btn mini-btn">X (Twitter)</button>
+            </div>
+            <div class="btn-group">
               <span class="row-label">反映先:</span>
               <button type="button" id="targetNameBtn" class="retro-btn mini-btn">NAME</button>
               <button type="button" id="targetBioBtn" class="retro-btn mini-btn active-chip">BIO</button>
-            </div>
-            <div class="btn-group">
-              <button type="button" id="snsIgBtn" class="retro-btn mini-btn active-chip">Instagram</button>
-              <button type="button" id="snsXBtn" class="retro-btn mini-btn">X (Twitter)</button>
             </div>
           </div>
 
@@ -1137,11 +1120,33 @@
         </div>
       </details>
 
+      <details id="memoPanel" open class="retro-window">
+        <summary class="panel-summary">
+          <span class="summary-left"><span class="sq-dot"></span> MEMO.TXT</span>
+          <span class="summary-hint">[ 開閉 ]</span>
+        </summary>
+        <div class="panel-body">
+          <span class="row-label">テンプレート:</span>
+          <div class="preset-bar">
+            <button type="button" class="retro-btn memo-preset-btn" data-preset="x">X Profile</button>
+            <button type="button" class="retro-btn memo-preset-btn" data-preset="ig">Instagram Bio</button>
+            <button type="button" class="retro-btn memo-preset-btn" data-preset="simple">シンプル英字</button>
+          </div>
+          <textarea id="memoArea" aria-label="メモ" class="memo-area" placeholder="カードの [+ MEMO] で自動入力され、複数行まとめてコピーできます..."></textarea>
+          <div class="memo-actions">
+            <button id="memoCopyBtn" type="button" class="retro-btn-solid mini-btn">COPY ALL</button>
+            <button id="savePngBtn" type="button" class="retro-btn mini-btn">SAVE AS PNG</button>    
+            <button id="memoClearBtn" type="button" class="retro-btn mini-btn">CLEAR</button>            
+        
+          </div>
+          
+              
 
-    </section>
+        </div>
 
-      <!-- HISTORY.LOG -->
-      <details open="historyPanel" class="retro-window history-window">
+      </details>
+
+      <details id="historyPanel" open class="retro-window history-window">
         <summary class="panel-summary">
           <span class="summary-left"><span class="sq-dot-fill"></span> HISTORY.LOG — コピー履歴 (<span id="historyCount">0</span>/10)</span>
           <span class="summary-hint">[ 開閉 ]</span>
@@ -1155,7 +1160,7 @@
           </div>
         </div>
       </details>
-
+      </div>
     </main>
 
     
@@ -1167,36 +1172,29 @@
         <span class="titlebar-meta">LICENSE / INFO</span>
       </div>
       <div class="credits-body">
-        <p style="margin:0;font-size:12px;">本サイトのUI表示に使用しているWebフォントの出典です（すべて Google Fonts 提供）。</p>
+        <p style="margin:0;font-size:12px;">UI表示に使用しているWebフォント（すべて Google Fonts 提供）</p>
         <ul class="credits-grid">
-          <li><strong>IBM Plex Mono</strong> — <a href="https://fonts.google.com/specimen/IBM+Plex+Mono" target="_blank" rel="noopener noreferrer">Google Fonts</a> (SIL OFL)</li>
-          <li><strong>Courier Prime</strong> — <a href="https://fonts.google.com/specimen/Courier+Prime" target="_blank" rel="noopener noreferrer">Google Fonts</a> (SIL OFL)</li>
-          <li><strong>Special Elite</strong> — <a href="https://fonts.google.com/specimen/Special+Elite" target="_blank" rel="noopener noreferrer">Google Fonts</a> (Apache 2.0)</li>
-          <li><strong>Dela Gothic One</strong> — <a href="https://fonts.google.com/specimen/Dela+Gothic+One" target="_blank" rel="noopener noreferrer">Google Fonts</a> (SIL OFL)</li>
-          <li><strong>Noto Sans JP</strong> — <a href="https://fonts.google.com/specimen/Noto+Sans+JP" target="_blank" rel="noopener noreferrer">Google Fonts</a> (SIL OFL)</li>
+          <li><a href="https://fonts.google.com/specimen/IBM+Plex+Mono" target="_blank" rel="noopener noreferrer">IBM Plex Mono</a> (SIL OFL)</li>
+          <li><a href="https://fonts.google.com/specimen/Courier+Prime" target="_blank" rel="noopener noreferrer">Courier Prime</a> (SIL OFL)</li>
+          <li><a href="https://fonts.google.com/specimen/Special+Elite" target="_blank" rel="noopener noreferrer">Special Elite</a> (Apache 2.0)</li>
+          <li><a href="https://fonts.google.com/specimen/Dela+Gothic+One" target="_blank" rel="noopener noreferrer">Dela Gothic One</a> (SIL OFL)</li>
+          <li><a href="https://fonts.google.com/specimen/Noto+Sans+JP" target="_blank" rel="noopener noreferrer">Noto Sans JP</a> (SIL OFL)</li>
         </ul>
         <div class="credits-meta">
-          <span>※変換後の文字は画像ではなく Unicode 特殊文字を使用しています。OS・端末・SNSアプリによって表示が異なる場合があります。<br>
-            当サイトに関するお問い合わせ: unicorn.obake.official@gmail.com
-          </span>
-        </div>
-
-              <div class="footer-credit">
-                <span>© unicorn_obake</span>
-                <span class="footer-sep">/</span>
-                <nav class="sns-links" aria-label="SNSリンク">
+          <span>お問い合わせ: <a href="mailto:unicorn.obake.official@gmail.com">unicorn.obake.official@gmail.com</a></span>
+          <button type="button" class="retro-modal-trigger" data-modal-open="readmeModal">[ README.TXT / 利用案内 ]</button>
+          <div class="footer-credit">
+            <span>© unicorn_obake</span><span class="footer-sep">/</span>
+            <nav class="sns-links" aria-label="SNSリンク">
                   <a href="https://x.com/unicorn_obake" target="_blank" rel="noopener noreferrer">X</a>
                   <a href="https://www.instagram.com/unicorn_obake/" target="_blank" rel="noopener noreferrer">IG</a>
                   <a href="https://www.youtube.com/@unicorn_obake" target="_blank" rel="noopener noreferrer">YT</a>
                 </nav>
-              </div>
-
+          </div>
+        </div>
       </div>
-
-      <!-- 開くためのボタン（フッターの好きな場所に配置） -->
-<button type="button" class="retro-modal-trigger" data-modal-open="readmeModal">
-  [ README.TXT / 利用案内 ]
-</button>
+    </footer>
+  </div>
 
 <!-- モーダル本体 -->
 <div id="readmeModal" class="retro-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="readmeModalTitle" hidden>
@@ -1208,12 +1206,10 @@
     </div>
 
     <div class="retro-modal-body">
-      <h3>01. 免責事項</h3>
-      <p>本サイトで生成される特殊文字・装飾テキストは、
-        お使いの端末・OS・ブラウザ・アプリの仕様により正常に表示されない
-        （□や別記号に置換される）場合があります。
-        変換結果の利用・投稿によって生じたいかなる損害や不具合についても、
-        運営者は責任を負いかねます。</p>
+      <h3>01. 表示の注意・免責事項</h3>
+      <p>変換後の文字は画像ではなく Unicode の特殊文字です。端末・OS・ブラウザ・SNSアプリによっては、□や別の記号に置き換わることがあります。</p>
+      <p>スクリーンリーダーで正しく読み上げられなかったり、SNSの検索にヒットしにくくなる場合があります。重要な名前やハッシュタグは通常の文字との併用をおすすめします。</p>
+      <p>変換結果の利用・投稿によって生じた損害や不具合について、運営者は責任を負いかねます。</p>
 
       <h3>02. ご利用について</h3>
       <p>生成されたテキストは、SNSのプロフィールや投稿、配信タイトル、
@@ -1232,41 +1228,13 @@
       <p>お気に入り、コピー履歴、メモ帳の内容は
         お使いのブラウザ内（localStorage）にのみ保存され、
         運営者のサーバーへ送信されることはありません。</p>
-        
-      <h3>05. お問い合わせ</h3>
-      <p>当サイトにおける表示崩れや不具合、
-        機能追加のリクエストについては
-        サイト下部に記載のメールアドレスまたは
-        X(Twitter)までご連絡ください。
-      </p>
     </div>
 
     <div class="retro-modal-footer">
-      <span style="margin-right: auto; font-family: monospace; font-size: 11px;">© unicorn_obake</span>
       <button type="button" class="retro-modal-trigger" data-modal-close>OK</button>
     </div>
   </div>
 </div>
-    </footer>
-  </div>
-
-  <!-- Unicode Info Modal -->
-  <div id="unicodeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unicodeModalTitle">
-    <div class="retro-window modal-box">
-      <div class="window-titlebar">
-        <span class="titlebar-label" id="unicodeModalTitle">INFO.TXT</span>
-        <button id="closeUnicodeModal" type="button" class="titlebar-close" aria-label="閉じる">×</button>
-      </div>
-      <div class="modal-body">
-        <p style="font-family:var(--font-mono);font-weight:700;">Unicode特殊文字のご注意</p>
-        <p>変換後の文字は画像ではなくUnicode記号のため、端末やOS・SNSアプリによっては<strong>□</strong>に文字化けすることがあります。</p>
-        <p>また、スクリーンリーダーでの読み上げや、SNSの検索にヒットしにくくなる場合があります。重要な名前やハッシュタグでは通常文字との併用をおすすめします。</p>
-        <div class="modal-actions">
-          <button id="okUnicodeModal" type="button" class="retro-btn btn-header">OK</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1281,7 +1249,7 @@
       const MEMO_KEY = 'type01_memo_v1';
 
       const state = {
-        text: 'Hello World',
+        text: '',
         category: 'all',
         search: '',
         spacing: 0,
@@ -1349,7 +1317,7 @@
         const params = new URLSearchParams(window.location.search);
         const sharedText = params.get('text');
         if (sharedText) {
-          const input = document.getElementById('textInput'); // ※入力欄のIDに合わせて変更
+          const input = document.getElementById('sourceInput'); // ※入力欄のIDに合わせて変更
           if (input) {
             input.value = sharedText;
             input.dispatchEvent(new Event('input')); // 変換を再実行
@@ -1358,14 +1326,12 @@
       });
 
       // 共有URLをコピー
-      document.getElementById('shareUrlBtn')?.addEventListener('click', async () => {
-        const text = document.getElementById('textInput')?.value || '';
+      document.getElementById('shareUrlBtn').addEventListener('click', async () => {
         const url = new URL(window.location.href);
-        if (text) url.searchParams.set('text', text);
+        if (state.text) url.searchParams.set('text', state.text);
         else url.searchParams.delete('text');
-
-        await navigator.clipboard.writeText(url.toString());
-        alert('共有URLをコピーしました！');
+        const ok = await writeClipboard(url.toString());
+        showToast(ok ? '共有URLをコピーしました' : 'コピーできませんでした');
       });
 
       // =========================================
@@ -1446,7 +1412,7 @@
       const wide = (s, gap = ' ') => [...s].join(gap);
 
       // =========================================
-      // CATEGORIES & 52 STYLES
+      // CATEGORIES & STYLES
       // =========================================
       const categories = [
         { id: 'all', label: 'すべて' },
@@ -1458,35 +1424,36 @@
       ];
 
       const styles = [
-        // --- Small Caps (5) ---
+        // --- Small Caps ---
         { id: 'sc_std', name: 'スモールキャップ', cat: 'gothic', jp: false, fn: s => toSmallCaps(s) },
 
-        // --- Bold Gothic (10) ---
+        // --- Bold Gothic ---
         { id: 'g_bold', name: '太めゴシック', cat: 'gothic', jp: false, fn: s => mapRange(s, 0x1D5D4, 0x1D5EE, 0x1D7EC) },
+        { id: 'g_serif_b', name: '太めセリフ', cat: 'gothic', jp: false, fn: s => mapRange(s, 0x1D400, 0x1D41A, 0x1D7CE) },
         { id: 'g_bold_it', name: '太め斜体ゴシック', cat: 'gothic', jp: false, fn: s => mapRange(s, 0x1D63C, 0x1D656, 0x1D7EC) },
         { id: 'g_sans', name: 'シンプルサンセリフ', cat: 'gothic', jp: false, fn: s => mapRange(s, 0x1D5A0, 0x1D5BA, 0x1D7E2) },
         { id: 'g_double', name: '白抜きゴシック', cat: 'gothic', jp: false, fn: toDoubleStruck },
         { id: 'g_sq', name: '白四角ブロック', cat: 'gothic', jp: false, fn: s => mapCustom(s, squaredMap, true) },
         { id: 'g_nsq', name: '黒四角ブロック', cat: 'gothic', jp: false, fn: s => mapCustom(s, negSquaredMap, true) },
 
-        // --- Typewriter (9) ---
+        // --- Typewriter ---
         { id: 't_mono', name: 'タイプライター等幅', cat: 'typewriter', jp: false, fn: s => mapRange(s, 0x1D670, 0x1D68A, 0x1D7F6) },
         { id: 't_file', name: 'アンダーバー', cat: 'typewriter', jp: false, fn: s => `${mapRange(s, 0x1D670, 0x1D68A, 0x1D7F6).replace(/\s+/g, '_')}` },
 
-        // --- Classical / Fraktur (9) ---
-        { id: 'g_serif_b', name: '太めセリフ', cat: 'gothic', jp: false, fn: s => mapRange(s, 0x1D400, 0x1D41A, 0x1D7CE) },
+        // --- Classical / Fraktur ---
+
         { id: 'c_frak', name: 'ブラックレター', cat: 'classical', jp: false, fn: toFraktur },
         { id: 'c_bfrak', name: '太字ブラックレター', cat: 'classical', jp: false, fn: s => mapRange(s, 0x1D56C, 0x1D586, 0) },
         { id: 'c_script', name: '筆記体', cat: 'classical', jp: false, fn: toScript },
         { id: 'c_bscript', name: '太字筆記体', cat: 'classical', jp: false, fn: s => mapRange(s, 0x1D4D0, 0x1D4EA, 0) },
-        { id: 'c_circle', name: '白丸文字', cat: 'classical', jp: false, fn: s => mapCustom(s, circledMap, false) },
-        { id: 'c_ncircle', name: '黒丸文字 ', cat: 'classical', jp: false, fn: s => mapCustom(s, negCircledMap, true) },
-        { id: 'c_paren', name: '括弧付き文字', cat: 'classical', jp: false, fn: s => mapCustom(s, parenMap, true) },
+        { id: 'c_circle', name: '白丸文字', cat: 'fun', jp: false, fn: s => mapCustom(s, circledMap, false) },
+        { id: 'c_ncircle', name: '黒丸文字 ', cat: 'fun', jp: false, fn: s => mapCustom(s, negCircledMap, true) },
+        { id: 'c_paren', name: '括弧付き文字', cat: 'fun', jp: false, fn: s => mapCustom(s, parenMap, true) },
         
-        // --- Special / Fun (8) ---
+        // --- Special / Fun ---
         { id: 'f_upside', name: '逆さま文字', cat: 'fun', jp: false, fn: s => [...s].reverse().map(c => upsideDownMap[c] || c).join('') },
         { id: 'f_rev', name: '後ろ読み', cat: 'fun', jp: true, fn: s => [...s].reverse().join('') },
-        { id: 'f_strike', name: '下線', cat: 'fun', jp: true, fn: s => combine(s, '\u0336') },
+        { id: 'f_strike', name: '打ち消し線', cat: 'fun', jp: true, fn: s => combine(s, '\u0336') },
         { id: 'f_dline', name: '二重下線', cat: 'fun', jp: true, fn: s => combine(s, '\u0333') },
         { id: 'f_slash', name: 'スラッシュ', cat: 'fun', jp: true, fn: s => combine(s, '\u0338') },
         { id: 'f_super', name: '上付きミニ文字', cat: 'fun', jp: false, fn: s => mapCustom(s, superMap, false) },
@@ -1504,8 +1471,6 @@
         soundToggleBtn: document.getElementById('soundToggleBtn'),
         soundIcon: document.getElementById('soundIcon'),
         soundLabel: document.getElementById('soundLabel'),
-        headerFavBtn: document.getElementById('headerFavBtn'),
-        favCountBadge: document.getElementById('favCountBadge'),
         categoryTabs: document.getElementById('categoryTabs'),
         searchInput: document.getElementById('searchInput'),
         resultCount: document.getElementById('resultCount'),
@@ -1517,6 +1482,7 @@
         memoArea: document.getElementById('memoArea'),
         memoCopyBtn: document.getElementById('memoCopyBtn'),
         memoClearBtn: document.getElementById('memoClearBtn'),
+        memoPanel: document.getElementById('memoPanel'),
         previewPanel: document.getElementById('previewPanel'),
         targetNameBtn: document.getElementById('targetNameBtn'),
         targetBioBtn: document.getElementById('targetBioBtn'),
@@ -1528,9 +1494,6 @@
         previewXBio: document.getElementById('previewXBio'),
         previewIgName: document.getElementById('previewIgName'),
         previewIgBio: document.getElementById('previewIgBio'),
-        unicodeModal: document.getElementById('unicodeModal'),
-        closeUnicodeModal: document.getElementById('closeUnicodeModal'),
-        okUnicodeModal: document.getElementById('okUnicodeModal'),
         toast: document.getElementById('toast'),
       };
 
@@ -1548,20 +1511,24 @@
         toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2100);
       }
 
-      function copyText(text, label = '') {
-        if (!text) return;
+      async function writeClipboard(text) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+        const prev = document.activeElement;
         const ta = document.createElement('textarea');
         ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
+        ta.style.cssText = 'position:fixed;opacity:0';
         document.body.appendChild(ta);
-        ta.focus();
         ta.select();
-        try {
-          document.execCommand('copy');
-        } catch (e) {}
-        document.body.removeChild(ta);
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        prev?.focus();
+        return ok;
+      }
 
+      async function copyText(text, label = '') {
+        if (!text) return;
+        if (!(await writeClipboard(text))) { showToast('コピーできませんでした'); return; }
         playSfx('copy');
         showToast(label ? `COPIED: ${label}` : 'COPIED TO CLIPBOARD');
         addHistory(text, label || 'TEXT');
@@ -1581,21 +1548,22 @@
           simple: `— ɴᴇᴡ ᴘᴏꜱᴛ —\nᴀʙᴄᴅᴇꜰɢ 1998`
         };
 
-        document.querySelectorAll('.preset-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const memo = document.getElementById('memoArea'); // ※メモ欄のtextarea IDに合わせて変更
-            if (memo) {
-              memo.value = PRESETS[btn.dataset.preset] || '';
-              memo.dispatchEvent(new Event('input'));
-            }
-          });
-        });
+document.querySelectorAll('.memo-preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    playSfx('click');
+    const template = PRESETS[btn.dataset.preset];
+    if (typeof template !== 'string') return;
+    el.memoArea.value = template;
+    saveJSON(MEMO_KEY, el.memoArea.value);
+    showToast('テンプレートを反映しました');
+  });
+});
 
         document.getElementById('savePngBtn')?.addEventListener('click', () => {
           // 1. MEMO欄のテキストを取得（IDは実際の要素に合わせて変更）
           const memoEl = document.getElementById('memoArea');
           const rawMemo = (memoEl ? memoEl.value : '').trim();
-          const memoText = rawMemo || document.getElementById('textInput')?.value.trim() || 'FONT CONVERTER';
+          const memoText = rawMemo || document.getElementById('sourceInput')?.value.trim() || 'FONT CONVERTER';
 
           const canvas = document.createElement('canvas');
           canvas.width = 1200;
@@ -1657,18 +1625,17 @@
       function transform(style, raw) {
         const base = raw || 'Hello World';
         let out = style.fn(base);
-        if (state.spacing === 1) out = [...out].join(' ');
-        if (state.spacing === 2) out = [...out].join('  ');
+        // 結合文字（打ち消し線など）は直前の文字とまとめて扱う
+        if (state.spacing === 1) out = (out.match(/\P{M}\p{M}*|\p{M}+/gu) || []).join(' ');
         if (state.prefix || state.suffix) out = `${state.prefix}${out}${state.suffix}`;
         return out;
       }
 
-      document.getElementById('randomBtn')?.addEventListener('click', () => {
-          const btns = document.querySelectorAll('.deco-btn, .spacing-btn'); // ※ミキサーのボタン群
-          if (!btns.length) return;
-          const picked = btns[Math.floor(Math.random() * btns.length)];
-          picked.click();
-        });
+      document.getElementById('randomBtn').addEventListener('click', () => {
+        const btns = [...document.querySelectorAll('.deco-btn:not(.active-chip)')]
+          .filter(b => b.dataset.prefix || b.dataset.suffix);
+        btns[Math.floor(Math.random() * btns.length)].click();
+      });
 
       // =========================================
       // RENDER FUNCTIONS
@@ -1688,14 +1655,13 @@
           });
           el.categoryTabs.appendChild(btn);
         });
-        el.favCountBadge.textContent = state.favorites.length;
       }
 
       function renderResults() {
         const q = state.search.trim().toLowerCase();
         let list = styles.filter(st => {
-          if (state.category === 'fav') return state.favorites.includes(st.id);
-          if (state.category !== 'all' && st.cat !== state.category) return false;
+          if (state.category === 'fav') { if (!state.favorites.includes(st.id)) return false; }
+          else if (state.category !== 'all' && st.cat !== state.category) return false;
           if (q && !st.name.toLowerCase().includes(q) && !st.cat.includes(q)) return false;
           return true;
         });
@@ -1743,16 +1709,6 @@
           const headActions = document.createElement('div');
           headActions.className = 'card-head-actions';
 
-          const infoBtn = document.createElement('button');
-          infoBtn.type = 'button';
-          infoBtn.className = 'icon-btn';
-          infoBtn.textContent = '?';
-          infoBtn.title = 'Unicode表示の注意点';
-          infoBtn.addEventListener('click', () => {
-            playSfx('click');
-            el.unicodeModal.classList.remove('hidden');
-          });
-
           const favBtn = document.createElement('button');
           favBtn.type = 'button';
           favBtn.className = 'icon-btn' + (isFav ? ' fav-active' : '');
@@ -1770,11 +1726,12 @@
             renderResults();
           });
 
-          headActions.append(infoBtn, favBtn);
+          headActions.append(favBtn);
           head.append(titleWrap, headActions);
 
           // Output preview (click to copy)
-          const outEl = document.createElement('div');
+          const outEl = document.createElement('button');
+          outEl.type = 'button';
           outEl.className = 'card-output';
           outEl.textContent = output;
           outEl.title = 'クリックでコピー';
@@ -1836,7 +1793,8 @@
           return;
         }
         state.history.forEach(item => {
-          const row = document.createElement('div');
+          const row = document.createElement('button');
+          row.type = 'button';
           row.className = 'history-item';
           row.title = 'クリックで再コピー';
           const txt = document.createElement('span');
@@ -1928,12 +1886,6 @@
       });
 
       // Header buttons
-      el.headerFavBtn.addEventListener('click', () => {
-        playSfx('click');
-        state.category = 'fav';
-        renderTabs();
-        renderResults();
-      });
       el.soundToggleBtn.addEventListener('click', () => {
         state.soundOn = !state.soundOn;
         el.soundToggleBtn.setAttribute('aria-pressed', String(state.soundOn));
@@ -1992,13 +1944,7 @@
         showToast('履歴を消去しました');
       });
 
-      // Modal close
-      const closeModal = () => { playSfx('click'); el.unicodeModal.classList.add('hidden'); };
-      el.closeUnicodeModal.addEventListener('click', closeModal);
-      el.okUnicodeModal.addEventListener('click', closeModal);
-      el.unicodeModal.addEventListener('click', e => { if (e.target === el.unicodeModal) closeModal(); });
-
-      // Keyboard shortcuts: / or Ctrl+K to focus input, Esc to close modal or clear
+      // Keyboard shortcuts: / or Ctrl+K to focus input, Esc to clear
       document.addEventListener('keydown', e => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
@@ -2008,9 +1954,7 @@
           e.preventDefault();
           el.sourceInput.focus();
         } else if (e.key === 'Escape') {
-          if (!el.unicodeModal.classList.contains('hidden')) {
-            closeModal();
-          } else if (document.activeElement === el.sourceInput) {
+          if (document.activeElement === el.sourceInput) {
             state.text = '';
             el.sourceInput.value = '';
             el.charCount.textContent = 'LEN: 0';
@@ -2029,6 +1973,8 @@
   const overlay = document.getElementById(id);
   if (!overlay) return;
   overlay.hidden = false;
+  overlay.opener = document.activeElement;
+  setTimeout(() => overlay.querySelector('[data-modal-close]').focus(), 50);
   requestAnimationFrame(() => overlay.classList.add('is-open'));
   document.body.style.overflow = 'hidden';
 }
@@ -2036,6 +1982,7 @@
 function closeRetroModal(overlay) {
   if (!overlay) return;
   overlay.classList.remove('is-open');
+  overlay.opener?.focus();
   document.body.style.overflow = '';
   setTimeout(() => {
     if (!overlay.classList.contains('is-open')) overlay.hidden = true;
@@ -2070,13 +2017,15 @@ document.addEventListener('keydown', (e) => {
   const KEY = 'unicorn_obake_bookmark_notice_closed';
 
   if (!notice) return;
-  if (localStorage.getItem(KEY) === '1') {
+  let closed = false;
+  try { closed = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (closed) {
     notice.classList.add('is-hidden');
   }
 
   closeBtn?.addEventListener('click', () => {
     notice.classList.add('is-hidden');
-    localStorage.setItem(KEY, '1');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
   });
 })();
   </script>
